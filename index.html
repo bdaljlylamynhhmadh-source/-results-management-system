@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>نظام إدارة النتائج</title>
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="bg-light">
+  <div class="container py-5">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+
+        <div class="card shadow-sm mb-4">
+          <div class="card-body p-4">
+            <h1 class="h4 mb-4 text-center">إدارة النتائج ولجنة الرأفة</h1>
+
+            <!-- صندوق رسائل الخطأ -->
+            <div id="errorBox" class="alert alert-danger d-none" role="alert"></div>
+
+            <!-- اسم الطالب -->
+            <div class="mb-3">
+              <label for="studentName" class="form-label">اسم الطالب</label>
+              <input
+                type="text"
+                id="studentName"
+                class="form-control"
+                placeholder="اكتب اسم الطالب"
+              />
+            </div>
+
+            <!-- درجات ثلاث مواد -->
+            <div class="row g-3 mb-3">
+              <div class="col-md-4">
+                <label for="grade1" class="form-label">المادة الأولى</label>
+                <input
+                  type="number"
+                  id="grade1"
+                  class="form-control"
+                  min="0"
+                  max="100"
+                  placeholder="الدرجة"
+                />
+              </div>
+              <div class="col-md-4">
+                <label for="grade2" class="form-label">المادة الثانية</label>
+                <input
+                  type="number"
+                  id="grade2"
+                  class="form-control"
+                  min="0"
+                  max="100"
+                  placeholder="الدرجة"
+                />
+              </div>
+              <div class="col-md-4">
+                <label for="grade3" class="form-label">المادة الثالثة</label>
+                <input
+                  type="number"
+                  id="grade3"
+                  class="form-control"
+                  min="0"
+                  max="100"
+                  placeholder="الدرجة"
+                />
+              </div>
+            </div>
+
+            <!-- نسبة الحضور -->
+            <div class="mb-4">
+              <label for="attendance" class="form-label">نسبة الحضور</label>
+              <input
+                type="number"
+                id="attendance"
+                class="form-control"
+                min="0"
+                max="100"
+                placeholder="النسبة المئوية"
+              />
+            </div>
+
+            <!-- أزرار التحكم -->
+            <div class="d-flex gap-2 flex-wrap">
+              <button type="button" id="addStudentBtn" class="btn btn-primary">
+                إضافة طالب
+              </button>
+              <button type="button" id="mercyBtn" class="btn btn-warning">
+                تفعيل لجنة الرأفة
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- قائمة الطلاب المضافين -->
+        <div class="card shadow-sm mb-4">
+          <div class="card-body p-4">
+            <h2 class="h5 mb-3">الطلاب المضافون</h2>
+            <div id="studentsListBox" class="text-muted">لا يوجد طلاب مضافون بعد.</div>
+          </div>
+        </div>
+
+        <!-- التقرير النهائي للجنة الرأفة -->
+        <div class="card shadow-sm">
+          <div class="card-body p-4">
+            <h2 class="h5 mb-3">التقرير النهائي</h2>
+            <div id="mercyReportBox" class="text-muted">لم يتم تفعيل لجنة الرأفة بعد.</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
