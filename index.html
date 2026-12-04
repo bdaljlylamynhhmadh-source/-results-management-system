@@ -15,7 +15,30 @@
     <div class="row justify-content-center">
       <div class="col-lg-8">
 
-        <div class="card shadow-sm p-4">
+        <!-- 1. شاشة البداية (تظهر أولاً) -->
+        <div id="welcomeCard" class="card shadow-sm border-0 overflow-hidden text-center">
+          <div style="height: 8px; background-color: #4285f4;"></div>
+          <div class="card-body py-5 px-4">
+            <h1 class="h4 fw-bold mb-3">
+              بناء تطبيق ويب تفاعلي لنظام "إدارة النتائج" (المشروع النهائي)
+            </h1>
+            <p class="text-muted mb-2" dir="ltr">.Your response has been recorded</p>
+            <p class="fw-bold text-primary mb-4">إعداد: أمنية حماده</p>
+
+            <button
+              type="button"
+              id="enterProjectBtn"
+              class="btn btn-primary px-4 py-2 mb-4"
+            >
+              الانتقال إلى المشروع
+            </button>
+
+            <div class="text-muted fs-5">Google Forms</div>
+          </div>
+        </div>
+
+        <!-- 2. شاشة المشروع الأساسية (تظهر بعد الضغط على الزر) -->
+        <div id="projectCard" class="card shadow-sm p-4 d-none">
           <h1 class="h4 text-center mb-1">إدارة نتائج الطلاب</h1>
           <p class="text-muted text-center small mb-4">إعداد: أمنية حماده</p>
 
@@ -111,6 +134,12 @@
   </div>
 
   <script src="js/main.js"></script>
+  <script>
+    document.getElementById("enterProjectBtn").onclick = function () {
+      document.getElementById("welcomeCard").classList.add("d-none");
+      document.getElementById("projectCard").classList.remove("d-none");
+    };
+  </script>
 </body>
 </html>
 
